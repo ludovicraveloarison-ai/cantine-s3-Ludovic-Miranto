@@ -88,12 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. On ne peut pas compter uniquement sur les contrles du navigateur, car ils peuvent être contournes ou desactives par l'utilisateur
 2. 
-3. 
+3. Il faut verifier les regles dans un ordre fixe pour que les erreurs soient affichees toujours dans le même ordre. Par exemple, si un client entre 0 couvert et une date de fin avant la date de début, il viole R1 et R2
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. On garde l'argent en nombres entiers pour eviter les erreurs de calcul, les nombres à virgule ne sont pas toujours representes exactement par l'ordinateur
+2. On prefere marquer une reservation comme annulee au lieu de la supprimer pour garder une trace de son existence
+3. On passe la date du jour en parametre pour faciliter les tests sans dépendre de la date réelle du serveurr
