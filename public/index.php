@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -54,6 +55,20 @@ Flight::route('POST /reserver', function () {
         $message = 'R2 : La date de fin doit être après la date de début.';
     } elseif (strtotime($date_fin) - strtotime($date_debut) > 4 * 86400) {
         $message = 'R2 : La réservation ne peut pas dépasser 5 jours.';
+    }
+
+    // R3 et R4
+    if (!isset($message)) {
+        $erreurDispo = Disponibilite::verifierR3EtR4(
+            $pdo,
+            $date_debut,
+            $date_fin,
+            (int) $couverts,
+            $date_jour
+        );
+        if ($erreurDispo !== null) {
+            $message = $erreurDispo;
+        }
     }
 
     // Enregistrement si aucune erreur
